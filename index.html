@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGISTER — A Graphic History of the World Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9E1CE;
+  --paper-2:#E1D6BD;
+  --paper-3:#D7C9AB;
+  --ink:#1B1A17;
+  --ink-soft:#46412F;
+  --gold:#C68A1E;
+  --red:#D43B2C;
+  --blue:#1F5BC4;
+  --green:#2C6A45;
+  --max:1240px;
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+mono,.mono{font-family:"Space Mono",monospace}
+h1,h2,h3,.disp{font-family:"Archivo Expanded","Archivo",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+a{color:inherit}
+img{max-width:100%}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:40;background:rgba(233,225,206,.86);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--ink);
+}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:18px}
+.brand{font-family:"Space Mono",monospace;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--red)}
+.barnav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.barnav a{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:5px 9px;border:1.5px solid transparent;border-radius:2px}
+.barnav a:hover{border-color:var(--ink)}
+@media(max-width:720px){.barnav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(40px,8vw,96px) 0 clamp(36px,5vw,64px);overflow:hidden}
+.hero .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:22px}
+.hero .eyebrow .live{color:var(--red)}
+.hero .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:baseline;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.htitle{font-size:clamp(46px,12vw,150px);line-height:.86;letter-spacing:-.02em}
+.htitle .l2{color:var(--gold);-webkit-text-stroke:1.5px var(--ink)}
+.htitle .l3{display:inline-block}
+.hsub{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-end;margin-top:34px;border-top:2px solid var(--ink);padding-top:18px}
+.hsub p{max-width:46ch;margin:0;font-size:19px;color:var(--ink-soft)}
+.hstat{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.hstat b{display:block;font-family:"Archivo Expanded";font-size:30px;color:var(--ink);letter-spacing:-.02em}
+
+/* animated ink composition in hero corner */
+.herofig{position:absolute;right:calc(-1 * clamp(40px,6vw,80px));top:-6%;width:min(46vw,560px);opacity:.92;z-index:0;pointer-events:none}
+@media(max-width:900px){.herofig{position:relative;right:auto;width:100%;margin-top:30px;opacity:1}}
+
+/* ---------- section frame ---------- */
+section{position:relative;z-index:2;padding:clamp(48px,7vw,96px) 0}
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:8px}
+.snum{font-family:"Space Mono",monospace;font-size:13px;color:var(--red);letter-spacing:.1em}
+.shead h2{font-size:clamp(28px,4.4vw,52px)}
+.slede{max-width:60ch;color:var(--ink-soft);font-size:19px;margin:14px 0 0}
+.rule{height:2px;background:var(--ink);margin:26px 0}
+
+/* ---------- decade rail ---------- */
+.rail{position:sticky;top:54px;z-index:30;background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.rail .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.rail .wrap::-webkit-scrollbar{display:none}
+.rdec{flex:0 0 auto;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.06em;padding:11px 16px;border-right:1.5px solid rgba(27,26,23,.25);background:none;color:var(--ink-soft);cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.rdec:hover{background:var(--paper-3);color:var(--ink)}
+.rdec.on{background:var(--ink);color:var(--paper)}
+
+/* ---------- plate grid ---------- */
+.plates{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px) clamp(20px,3vw,44px)}
+@media(max-width:820px){.plates{grid-template-columns:1fr}}
+.plate{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.plate.in{opacity:1;transform:none}
+.frame{
+  position:relative;background:var(--paper-2);border:2px solid var(--ink);
+  box-shadow:7px 7px 0 var(--ink);
+}
+.frame .art{display:block;width:100%;height:auto;background:var(--paper)}
+/* screenprint misregistration hover */
+.frame .reg{position:relative}
+.frame .reg svg .ch{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.frame:hover .reg svg .c-r{transform:translate(-3px,2px)}
+.frame:hover .reg svg .c-b{transform:translate(3px,-2px)}
+.frame:hover .reg svg .c-g{transform:translate(2px,3px)}
+.cap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:2px solid var(--ink);padding:12px 14px;background:var(--paper-2)}
+.cap .yr{font-family:"Archivo Expanded";font-weight:900;font-size:26px;letter-spacing:-.03em;line-height:1}
+.cap .host{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:right}
+.cap .host b{display:block;color:var(--ink);font-family:"Archivo Expanded";font-size:13px;letter-spacing:.02em;margin-bottom:2px}
+.meta{padding:14px 16px 18px}
+.meta .style{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+.meta p{margin:0;font-size:16.5px;color:var(--ink-soft);line-height:1.5}
+.swatches{display:flex;gap:6px;margin-top:13px}
+.sw{width:18px;height:18px;border:1.5px solid var(--ink)}
+.tag{display:inline-block;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 7px;margin:13px 6px 0 0;border-radius:2px}
+
+/* ---------- mascot lineage ---------- */
+.lineage{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+@media(max-width:980px){.lineage{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.lineage{grid-template-columns:repeat(2,1fr)}}
+.masc{border:2px solid var(--ink);background:var(--paper-2);text-align:center;transition:transform .25s}
+.masc:hover{transform:translateY(-5px)}
+.masc svg{display:block;width:100%;height:auto;background:var(--paper)}
+.masc .mb{border-top:2px solid var(--ink);padding:9px 8px}
+.masc .mn{font-family:"Archivo Expanded";font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.masc .my{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--ink-soft);margin-top:4px;letter-spacing:.05em}
+
+/* ---------- emblem evolution ---------- */
+.emblems{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.emblems{grid-template-columns:repeat(2,1fr)}}
+.emb{border:2px solid var(--ink);background:var(--paper-2)}
+.emb svg{display:block;width:100%;background:var(--paper)}
+.emb .eb{border-top:2px solid var(--ink);padding:11px 13px}
+.emb .et{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.emb .ed{font-size:15px;color:var(--ink-soft);margin-top:4px}
+
+/* ---------- trophy ---------- */
+.trophy{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.trophy{grid-template-columns:1fr}}
+.trophy .tfig{border:2px solid var(--ink);background:var(--paper-2);box-shadow:8px 8px 0 var(--gold)}
+.trophy svg{display:block;width:100%}
+.tcopy p{color:var(--ink-soft)}
+.tcopy .big{font-family:"Archivo Expanded";font-weight:800;text-transform:uppercase;font-size:clamp(22px,3vw,34px);color:var(--ink);line-height:1;margin:0 0 16px}
+
+/* ---------- timeline strip ---------- */
+.timeline{border-top:2px solid var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0}
+.tlx{border:1.5px solid rgba(27,26,23,.3);border-top:none;border-left:none;padding:14px 14px 16px;position:relative}
+.tlx .y{font-family:"Archivo Expanded";font-weight:900;font-size:20px;letter-spacing:-.03em}
+.tlx .h{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+.tlx .w{font-size:14.5px;margin-top:7px;color:var(--ink)}
+.tlx .w::before{content:"★ ";color:var(--gold)}
+.tlx .dot{position:absolute;top:14px;right:14px;width:11px;height:11px;border-radius:50%;border:2px solid var(--ink)}
+
+/* ---------- closing ---------- */
+.colophon{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.colophon .wrap{padding:clamp(40px,6vw,72px) var(--gut)}
+.colophon h2{font-size:clamp(30px,6vw,72px);color:var(--paper)}
+.colophon h2 em{font-style:normal;color:var(--gold)}
+.colophon p{color:#cabf9f;max-width:62ch}
+.colophon .fine{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;color:#8d8568;margin-top:30px;line-height:1.7;border-top:1px solid #3a3830;padding-top:18px}
+
+.kicker{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .plate{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<!-- ====== TOP BAR ====== -->
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">REGISTER&nbsp;//&nbsp;<b>THE&nbsp;WORLD&nbsp;CUP&nbsp;IN&nbsp;PRINT</b></div>
+    <nav class="barnav">
+      <a href="#plates">Posters</a>
+      <a href="#mascots">Mascots</a>
+      <a href="#emblems">Emblems</a>
+      <a href="#trophy">Trophy</a>
+      <a href="#chrono">Every Edition</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">An exhibition in screenprint &nbsp;·&nbsp; 1930&nbsp;—&nbsp;2026 &nbsp;·&nbsp; <span class="live">Edition XXIII opens today</span></div>
+    <h1 class="htitle">
+      A&nbsp;Graphic<br>
+      <span class="l2">History</span><br>
+      <span class="l3">of the World&nbsp;Cup</span>
+    </h1>
+    <div class="hsub">
+      <p>Ninety-six years of poster art, emblems, mascots and gold — every edition is a snapshot of the graphic design of its decade. Here, each is re-drawn from its ink up.</p>
+      <div class="hstat"><b>23</b>Tournaments</div>
+      <div class="hstat"><b>4</b>Screenprint inks</div>
+      <div class="hstat"><b>1966→</b>Mascots</div>
+    </div>
+  </div>
+
+  <!-- animated ink composition -->
+  <svg class="herofig" viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <clipPath id="ballclip"><circle cx="260" cy="280" r="190"/></clipPath>
+    </defs>
+    <!-- offset ink layers, slowly drifting -->
+    <g style="mix-blend-mode:multiply">
+      <circle cx="262" cy="282" r="190" fill="#1F5BC4">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 6 -5; 0 0" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="258" cy="278" r="190" fill="#D43B2C">
+        <animateTransform attributeName="transform" type="translate" values="0 0; -7 4; 0 0" dur="7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="260" cy="280" r="190" fill="#C68A1E">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 3 6; 0 0" dur="11s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <!-- pentagon ball pattern over the ink -->
+    <g clip-path="url(#ballclip)" fill="none" stroke="#1B1A17" stroke-width="3" style="mix-blend-mode:multiply">
+      <polygon points="260,200 296,226 282,268 238,268 224,226" fill="#1B1A17"/>
+      <polygon points="260,140 300,170 285,150"/>
+      <path d="M260 200 L260 130 M296 226 L355 205 M282 268 L320 320 M238 268 L200 320 M224 226 L165 205"/>
+      <circle cx="260" cy="280" r="190"/>
+      <polygon points="355,205 392,250 372,300 320,290 320,250" stroke-width="3"/>
+      <polygon points="165,205 128,250 148,300 200,290 200,250"/>
+      <polygon points="320,320 350,365 312,400 270,378 282,332"/>
+      <polygon points="200,320 170,365 208,400 250,378 238,332"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ====== DECADE RAIL ====== -->
+<nav class="rail" aria-label="Filter posters by decade">
+  <div class="wrap" id="railwrap">
+    <button class="rdec on" data-dec="all">All eras</button>
+    <button class="rdec" data-dec="1930">30s · Deco</button>
+    <button class="rdec" data-dec="1950">50s · Modern</button>
+    <button class="rdec" data-dec="1970">70s · Op-Art</button>
+    <button class="rdec" data-dec="1980">80s · Surreal</button>
+    <button class="rdec" data-dec="1990">90s · Flat Bold</button>
+    <button class="rdec" data-dec="2010">2010s · Motif</button>
+    <button class="rdec" data-dec="2020">2020s · Digital</button>
+  </div>
+</nav>
+
+<!-- ====== POSTER PLATES ====== -->
+<section id="plates">
+  <div class="wrap">
+    <div class="shead"><span class="snum">01</span><h2>The Posters</h2></div>
+    <p class="slede">The tournament poster is a century-long design diary. Each plate below is an original interpretation — not a reproduction — drawn to capture the visual language its era reached for, printed here in a shared four-ink palette so the shifts in style read clean.</p>
+    <div class="rule"></div>
+    <div class="plates" id="plategrid"><!-- injected --></div>
+  </div>
+</section>
+
+<!-- ====== MASCOTS ====== -->
+<section id="mascots" style="background:var(--paper-3)">
+  <div class="wrap">
+    <div class="shead"><span class="snum">02</span><h2>The Mascot Lineage</h2></div>
+    <p class="slede">Born in 1966 with a Union-Jack lion, the mascot became the World Cup's friendliest brand asset — a barometer of each host's idea of itself. Original silhouettes below; the creature each year is named, the artwork is ours.</p>
+    <div class="rule"></div>
+    <div class="lineage" id="mascotgrid"><!-- injected --></div>
+  </div>
+</section>
+
+<!-- ====== EMBLEMS ====== -->
+<section id="emblems">
+  <div class="wrap">
+    <div class="shead"><span class="snum">03</span><h2>The Emblem, Abstracted</h2></div>
+    <p class="slede">The official mark drifted from literal trophies and footballs toward pure graphic systems. Four moments in that journey, redrawn as abstractions of their era's logic.</p>
+    <div class="rule"></div>
+    <div class="emblems" id="emblemgrid"><!-- injected --></div>
+  </div>
+</section>
+
+<!-- ====== TROPHY ====== -->
+<section id="trophy" style="background:var(--paper-3)">
+  <div class="wrap">
+    <div class="shead"><span class="snum">04</span><h2>Two Trophies of Gold</h2></div>
+    <div class="rule"></div>
+    <div class="trophy">
+      <div class="tfig">
+        <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-label="Stylised trophy">
+          <rect width="300" height="420" fill="#E9E1CE"/>
+          <g style="mix-blend-mode:multiply">
+            <!-- two figures holding the globe: stylised, original -->
+            <path d="M150 70 C120 70 110 120 118 175 C100 200 96 250 120 270 L120 300 L180 300 L180 270 C204 250 200 200 182 175 C190 120 180 70 150 70 Z" fill="#C68A1E" stroke="#1B1A17" stroke-width="4"/>
+            <ellipse cx="150" cy="60" rx="34" ry="40" fill="#C68A1E" stroke="#1B1A17" stroke-width="4"/>
+            <!-- the world they lift -->
+            <circle cx="150" cy="48" r="22" fill="#2C6A45" stroke="#1B1A17" stroke-width="4"/>
+            <path d="M134 44 q16 -10 32 0 M134 54 q16 10 32 0 M150 27 v42" stroke="#1B1A17" stroke-width="2.4" fill="none"/>
+            <!-- base -->
+            <path d="M104 300 L196 300 L208 345 L92 345 Z" fill="#1B1A17"/>
+            <rect x="84" y="345" width="132" height="20" fill="#C68A1E" stroke="#1B1A17" stroke-width="4"/>
+            <rect x="78" y="365" width="144" height="22" fill="#1B1A17"/>
+            <!-- spark -->
+            <g stroke="#D43B2C" stroke-width="3" stroke-linecap="round">
+              <path d="M150 18 v-12 M120 26 l-8 -9 M180 26 l8 -9"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="tcopy">
+        <p class="big">From the Goddess<br>to the Globe</p>
+        <p>For the first four decades, victory meant lifting the <b>Jules Rimet Trophy</b> — a winged figure of Victory raised on an octagonal base, all Art-Deco poise. Brazil's third title in 1970 won it outright, and it retired into legend.</p>
+        <p>In 1974 a new icon arrived: two athletes spiralling upward to hold the whole earth aloft — taller, leaner, unmistakably modern. Every champion since has gripped the same gold. The mark above is an original homage to both, in one piece.</p>
+        <span class="tag">★ Jules Rimet · 1930–1970</span>
+        <span class="tag">★ FIFA World Cup Trophy · 1974–</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CHRONOLOGY ====== -->
+<section id="chrono">
+  <div class="wrap">
+    <div class="shead"><span class="snum">05</span><h2>Every Edition</h2></div>
+    <p class="slede">The full run, host by host, champion by champion — the spine that all the graphics hang from.</p>
+  </div>
+  <div class="timeline">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="tl" id="tlgrid"><!-- injected --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COLOPHON ====== -->
+<footer class="colophon">
+  <div class="wrap">
+    <div class="kicker">Colophon</div>
+    <h2>Same ball.<br><em>Ninety-six years</em><br>of ink.</h2>
+    <p>Every poster, mascot, emblem and trophy on this page is an <b>original graphic interpretation</b> drawn to evoke its era — none is a reproduction of official artwork, which remains the property of FIFA and its designers. Tournament facts (hosts, champions, mascot names) are historical record.</p>
+    <div class="fine">
+      REGISTER — A GRAPHIC HISTORY OF THE WORLD CUP<br>
+      Type: Archivo Expanded · Newsreader · Space Mono &nbsp;·&nbsp; Ink: gold / vermilion / cobalt / pitch<br>
+      Built as a self-contained exhibition. 23rd edition opens June 11, 2026 across Canada, Mexico &amp; the United States.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const PLATES = [
+  {
+    yr:"1930", dec:"1930", host:"Uruguay", win:"Uruguay", style:"Art Deco · Modernist",
+    text:"The first ever. A goalkeeper frozen mid-leap inside a hard geometric sunburst — Montevideo's answer to the streamlined optimism of the age.",
+    sw:["#C68A1E","#D43B2C","#1B1A17"], svg:p1930()
+  },
+  {
+    yr:"1962", dec:"1950", host:"Chile", win:"Brazil", style:"Mid-Century Modern",
+    text:"Clean grids, a single confident curve and flat fields of colour. Post-war design discipline arrives on the football poster.",
+    sw:["#1F5BC4","#C68A1E","#1B1A17"], svg:p1962()
+  },
+  {
+    yr:"1970", dec:"1970", host:"Mexico", win:"Brazil", style:"Op-Art · Psychedelic",
+    text:"The icon of the genre. Concentric rings vibrate like a struck drum — Mexico '70 made the poster move before video ever could.",
+    sw:["#D43B2C","#C68A1E","#1F5BC4"], svg:p1970()
+  },
+  {
+    yr:"1978", dec:"1970", host:"Argentina", win:"Argentina", style:"Geometric · Flag-led",
+    text:"Two raised arms become the host flag's stripes, abstracted to pure horizontal bands. National identity reduced to its boldest gesture.",
+    sw:["#1F5BC4","#E9E1CE","#1B1A17"], svg:p1978()
+  },
+  {
+    yr:"1982", dec:"1980", host:"Spain", win:"Italy", style:"Surrealist · Painterly",
+    text:"The decade fine art crashed the brief. Loose brush-marks, a flung star and primary blots — the poster as gesture, not diagram.",
+    sw:["#D43B2C","#C68A1E","#1F5BC4"], svg:p1982()
+  },
+  {
+    yr:"1994", dec:"1990", host:"USA", win:"Brazil", style:"Flat Bold · Pop",
+    text:"Stars, stripes and a screenprinted swagger. America's first turn leaned into flat colour blocks and oversized, friendly geometry.",
+    sw:["#1F5BC4","#D43B2C","#C68A1E"], svg:p1994()
+  },
+  {
+    yr:"2010", dec:"2010", host:"South Africa", win:"Spain", style:"Motif · Pan-African",
+    text:"The first on African soil. A radiating sun-disc and hand-cut warm earth tones — heritage pattern doing the heavy lifting.",
+    sw:["#C68A1E","#2C6A45","#1B1A17"], svg:p2010()
+  },
+  {
+    yr:"2022", dec:"2020", host:"Qatar", win:"Argentina", style:"Flat Digital · Calligraphic",
+    text:"A single sweeping curve, half ribbon, half script. Maximum meaning, minimum line — the look of the screen-native decade.",
+    sw:["#C68A1E","#7A1530","#E9E1CE"], svg:p2022()
+  },
+  {
+    yr:"2026", dec:"2020", host:"USA · Canada · Mexico", win:"— opens today —", style:"Tri-Host · System Brand",
+    text:"Three nations, 48 teams, sixteen cities — and the first edition to give every host city its own bespoke poster. One mark, many voices.",
+    sw:["#1F5BC4","#D43B2C","#2C6A45"], svg:p2026()
+  }
+];
+
+const MASCOTS = [
+  {n:"Willie",y:"1966 · England",c:"lion",col:"#D43B2C"},
+  {n:"Juanito",y:"1970 · Mexico",c:"boy",col:"#2C6A45"},
+  {n:"Tip & Tap",y:"1974 · W.Germany",c:"pair",col:"#1F5BC4"},
+  {n:"Gauchito",y:"1978 · Argentina",c:"boy",col:"#1F5BC4"},
+  {n:"Naranjito",y:"1982 · Spain",c:"orange",col:"#C68A1E"},
+  {n:"Pique",y:"1986 · Mexico",c:"chilli",col:"#D43B2C"},
+  {n:"Ciao",y:"1990 · Italy",c:"stick",col:"#2C6A45"},
+  {n:"Striker",y:"1994 · USA",c:"dog",col:"#1F5BC4"},
+  {n:"Footix",y:"1998 · France",c:"bird",col:"#1F5BC4"},
+  {n:"Zakumi",y:"2010 · S.Africa",c:"cat",col:"#2C6A45"},
+  {n:"Fuleco",y:"2014 · Brazil",c:"ball",col:"#2C6A45"},
+  {n:"Maple · Zayu · Clutch",y:"2026 · Tri-Host",c:"trio",col:"#D43B2C"}
+];
+
+const EMBLEMS = [
+  {t:"1950s · Literal",d:"A football and a laurel — the trophy described, not designed.",svg:e1()},
+  {t:"1970s · Geometric",d:"The ball abstracted into a rotating pinwheel of motion.",svg:e2()},
+  {t:"1990s · Dynamic",d:"Swooshes and italics — sport as forward velocity.",svg:e3()},
+  {t:"2020s · System",d:"A flat, modular mark built to live on a million screens.",svg:e4()}
+];
+
+const CHRONO = [
+  ["1930","Uruguay","Uruguay","#C68A1E"],["1934","Italy","Italy","#1F5BC4"],
+  ["1938","France","Italy","#1F5BC4"],["1950","Brazil","Uruguay","#C68A1E"],
+  ["1954","Switzerland","W. Germany","#1B1A17"],["1958","Sweden","Brazil","#2C6A45"],
+  ["1962","Chile","Brazil","#2C6A45"],["1966","England","England","#D43B2C"],
+  ["1970","Mexico","Brazil","#2C6A45"],["1974","W. Germany","W. Germany","#1B1A17"],
+  ["1978","Argentina","Argentina","#1F5BC4"],["1982","Spain","Italy","#1F5BC4"],
+  ["1986","Mexico","Argentina","#1F5BC4"],["1990","Italy","W. Germany","#1B1A17"],
+  ["1994","USA","Brazil","#2C6A45"],["1998","France","France","#1F5BC4"],
+  ["2002","Korea/Japan","Brazil","#2C6A45"],["2006","Germany","Italy","#1F5BC4"],
+  ["2010","South Africa","Spain","#D43B2C"],["2014","Brazil","Germany","#1B1A17"],
+  ["2018","Russia","France","#1F5BC4"],["2022","Qatar","Argentina","#1F5BC4"],
+  ["2026","USA·CAN·MEX","— TBD —","#C68A1E"]
+];
+
+/* ============ SVG POSTER GENERATORS (original art) ============ */
+function shell(inner,bg){return `<svg class="art" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="520" fill="${bg||'#E9E1CE'}"/><g class="reg-g">${inner}</g></svg>`;}
+
+function p1930(){return shell(`
+  <g class="ch c-g" style="mix-blend-mode:multiply">
+    ${rays(200,210,18,'#C68A1E')}
+  </g>
+  <g class="ch c-r" style="mix-blend-mode:multiply">
+    <circle cx="200" cy="210" r="92" fill="#D43B2C"/>
+  </g>
+  <g class="ch" fill="none" stroke="#1B1A17" stroke-width="5">
+    <circle cx="200" cy="210" r="92"/>
+    <!-- deco diving keeper -->
+    <path d="M150 250 q35 -70 95 -55 q22 6 30 26" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="252" cy="206" r="13" fill="#1B1A17"/>
+    <path d="M150 250 l-16 18 M150 250 l8 22" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <g style="mix-blend-mode:multiply"><rect x="40" y="330" width="320" height="14" fill="#1B1A17"/></g>
+  <text x="200" y="395" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="58" fill="#1B1A17" letter-spacing="-2">1930</text>
+  <text x="200" y="430" text-anchor="middle" font-family="Space Mono" font-size="15" letter-spacing="8" fill="#46412F">MONTEVIDEO</text>
+  <g fill="none" stroke="#C68A1E" stroke-width="4"><rect x="22" y="22" width="356" height="476"/></g>
+`);}
+
+function p1962(){return shell(`
+  <g class="ch c-b" style="mix-blend-mode:multiply"><rect x="0" y="0" width="400" height="300" fill="#1F5BC4"/></g>
+  <g class="ch c-g" style="mix-blend-mode:multiply"><path d="M0 300 Q200 200 400 300 L400 520 L0 520 Z" fill="#C68A1E"/></g>
+  <g class="ch">
+    <circle cx="200" cy="160" r="70" fill="none" stroke="#E9E1CE" stroke-width="6"/>
+    ${pent(200,160,70,'#E9E1CE')}
+  </g>
+  <text x="200" y="395" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="56" fill="#1B1A17" letter-spacing="-2">CHILE</text>
+  <text x="200" y="430" text-anchor="middle" font-family="Space Mono" font-size="14" letter-spacing="7" fill="#1B1A17">1962 · COPA</text>
+`);}
+
+function p1970(){let r='';for(let i=0;i<14;i++){const rad=20+i*15;const col=i%3===0?'#D43B2C':(i%3===1?'#C68A1E':'#1F5BC4');r+=`<circle cx="200" cy="240" r="${rad}" fill="none" stroke="${col}" stroke-width="8"/>`;}
+return shell(`
+  <g class="ch c-r" style="mix-blend-mode:multiply">${r}</g>
+  <g class="ch"><circle cx="200" cy="240" r="14" fill="#1B1A17"/></g>
+  <text x="200" y="445" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="60" fill="#1B1A17" letter-spacing="-3">70</text>
+  <text x="200" y="478" text-anchor="middle" font-family="Space Mono" font-size="13" letter-spacing="7" fill="#46412F">MÉXICO · OP·ART</text>
+`);}
+
+function p1978(){return shell(`
+  <g class="ch c-b" style="mix-blend-mode:multiply"><rect x="0" y="80" width="400" height="70" fill="#1F5BC4"/><rect x="0" y="220" width="400" height="70" fill="#1F5BC4"/></g>
+  <g class="ch">
+    <!-- two abstract raised arms -->
+    <path d="M150 430 C150 320 130 250 160 150" fill="none" stroke="#1B1A17" stroke-width="22" stroke-linecap="round"/>
+    <path d="M250 430 C250 320 270 250 240 150" fill="none" stroke="#1B1A17" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="160" cy="140" r="16" fill="#D43B2C" stroke="#1B1A17" stroke-width="5"/>
+    <circle cx="240" cy="140" r="16" fill="#D43B2C" stroke="#1B1A17" stroke-width="5"/>
+  </g>
+  <text x="200" y="490" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="44" fill="#1B1A17" letter-spacing="-2">ARGENTINA 78</text>
+`);}
+
+function p1982(){return shell(`
+  <g class="ch c-r" style="mix-blend-mode:multiply"><path d="M70 110 q40 -30 70 10 q30 50 -10 80 q-60 30 -80 -30 q-10 -40 20 -60Z" fill="#D43B2C"/></g>
+  <g class="ch c-b" style="mix-blend-mode:multiply"><circle cx="280" cy="160" r="46" fill="#1F5BC4"/></g>
+  <g class="ch c-g" style="mix-blend-mode:multiply"><path d="M120 300 q60 -40 150 -10 q40 14 70 -10" fill="none" stroke="#C68A1E" stroke-width="20" stroke-linecap="round"/></g>
+  <g class="ch">
+    <!-- flung star -->
+    <path d="M200 200 l14 40 42 4 -32 28 10 42 -34 -24 -34 24 10 -42 -32 -28 42 -4Z" fill="#1B1A17"/>
+    <path d="M60 360 q40 30 90 5" fill="none" stroke="#1B1A17" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="320" cy="330" r="9" fill="#1B1A17"/>
+  </g>
+  <text x="200" y="470" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="50" fill="#1B1A17" letter-spacing="-2">ESPAÑA 82</text>
+`);}
+
+function p1994(){let st='';for(let i=0;i<5;i++){st+=`<rect x="${i*80}" y="${60+i*0}" width="40" height="200" fill="${i%2?'#D43B2C':'#1F5BC4'}"/>`;}
+return shell(`
+  <g class="ch c-b" style="mix-blend-mode:multiply"><rect x="0" y="0" width="400" height="110" fill="#1F5BC4"/></g>
+  <g class="ch c-r" style="mix-blend-mode:multiply"><rect x="0" y="110" width="400" height="34" fill="#D43B2C"/><rect x="0" y="178" width="400" height="34" fill="#D43B2C"/></g>
+  <g class="ch">
+    <circle cx="200" cy="300" r="78" fill="#E9E1CE" stroke="#1B1A17" stroke-width="6"/>
+    ${pent(200,300,78,'#1B1A17')}
+    <!-- big star -->
+    <path d="M200 35 l9 26 27 0 -22 17 8 27 -22 -16 -22 16 8 -27 -22 -17 27 0Z" fill="#E9E1CE" stroke="#1B1A17" stroke-width="3"/>
+  </g>
+  <text x="200" y="470" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="56" fill="#1B1A17" letter-spacing="-2">USA 94</text>
+`);}
+
+function p2010(){let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;const x1=200+Math.cos(a)*40,y1=200+Math.sin(a)*40,x2=200+Math.cos(a)*120,y2=200+Math.sin(a)*120;r+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i%2?'#C68A1E':'#D43B2C'}" stroke-width="9"/>`;}
+return shell(`
+  <g class="ch c-r" style="mix-blend-mode:multiply">${r}</g>
+  <g class="ch c-g" style="mix-blend-mode:multiply"><circle cx="200" cy="200" r="40" fill="#2C6A45"/></g>
+  <g class="ch"><circle cx="200" cy="200" r="40" fill="none" stroke="#1B1A17" stroke-width="6"/></g>
+  <text x="200" y="400" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="50" fill="#1B1A17" letter-spacing="-2">SOUTH</text>
+  <text x="200" y="448" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="50" fill="#1B1A17" letter-spacing="-2">AFRICA</text>
+  <text x="200" y="482" text-anchor="middle" font-family="Space Mono" font-size="14" letter-spacing="8" fill="#46412F">2010</text>
+`);}
+
+function p2022(){return shell(`
+  <g class="ch c-r" style="mix-blend-mode:multiply"><path d="M90 150 q140 -40 220 60 q40 50 -30 90 q-120 60 -180 -40 q-50 -90 -10 -110Z" fill="#7A1530"/></g>
+  <g class="ch">
+    <path d="M110 320 q40 -130 150 -150 q120 -22 50 80 q-50 70 -130 50 q60 30 130 -10" fill="none" stroke="#C68A1E" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="200" y="430" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="60" fill="#1B1A17" letter-spacing="-3">QATAR</text>
+  <text x="200" y="468" text-anchor="middle" font-family="Space Mono" font-size="14" letter-spacing="9" fill="#46412F">2022</text>
+`,'#EDE6D3');}
+
+function p2026(){return shell(`
+  <g class="ch c-b" style="mix-blend-mode:multiply"><path d="M0 0 L260 0 L120 520 L0 520Z" fill="#1F5BC4"/></g>
+  <g class="ch c-r" style="mix-blend-mode:multiply"><path d="M150 0 L400 0 L400 520 L260 520Z" fill="#D43B2C"/></g>
+  <g class="ch c-g" style="mix-blend-mode:multiply"><rect x="150" y="200" width="100" height="130" fill="#2C6A45"/></g>
+  <g class="ch">
+    <circle cx="200" cy="240" r="62" fill="#E9E1CE" stroke="#1B1A17" stroke-width="6"/>
+    ${pent(200,240,62,'#1B1A17')}
+  </g>
+  <text x="200" y="430" text-anchor="middle" font-family="Archivo Expanded" font-weight="900" font-size="74" fill="#1B1A17" letter-spacing="-4">26</text>
+  <text x="200" y="466" text-anchor="middle" font-family="Space Mono" font-size="12" letter-spacing="5" fill="#1B1A17">USA · CANADA · MÉXICO</text>
+`);}
+
+/* helpers */
+function rays(cx,cy,n,col){let s='';for(let i=0;i<n;i++){const a=(i/n)*Math.PI*2;const x=cx+Math.cos(a)*250,y=cy+Math.sin(a)*250;s+=`<path d="M${cx} ${cy} L${(cx+Math.cos(a-.07)*250).toFixed(0)} ${(cy+Math.sin(a-.07)*250).toFixed(0)} L${(cx+Math.cos(a+.07)*250).toFixed(0)} ${(cy+Math.sin(a+.07)*250).toFixed(0)} Z" fill="${col}"/>`;}return s;}
+function pent(cx,cy,r,col){let s='';const pts=[[0,-1],[0.95,-0.31],[0.59,0.81],[-0.59,0.81],[-0.95,-0.31]];for(let k=0;k<5;k++){const a=pts[k];const x=cx+a[0]*r*0.34,y=cy+a[1]*r*0.34;s+=`<path d="${penPath(x,y,r*0.30,k*0)}" fill="${col}"/>`;}
+  // central pentagon
+  s+=`<path d="${penPath(cx,cy,r*0.34,0)}" fill="${col}"/>`;return s;}
+function penPath(cx,cy,r,rot){let d='';for(let i=0;i<5;i++){const a=(-90+i*72+rot)*Math.PI/180;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}return d+'Z';}
+
+/* ============ MASCOT SILHOUETTES (original) ============ */
+function mascotSVG(c,col){
+  const head=`<rect width="200" height="200" fill="#E9E1CE"/>`;
+  let body='';
+  if(c==='lion')body=`<circle cx="100" cy="95" r="48" fill="${col}" stroke="#1B1A17" stroke-width="5"/>${ray2(100,95,52)}<circle cx="85" cy="90" r="6" fill="#1B1A17"/><circle cx="115" cy="90" r="6" fill="#1B1A17"/><path d="M88 112 q12 12 24 0" fill="none" stroke="#1B1A17" stroke-width="4"/>`;
+  else if(c==='orange')body=`<circle cx="100" cy="105" r="50" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M100 55 q8 -16 22 -10" fill="none" stroke="#2C6A45" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="100" r="5" fill="#1B1A17"/><circle cx="114" cy="100" r="5" fill="#1B1A17"/><path d="M84 120 q16 14 32 0" fill="none" stroke="#1B1A17" stroke-width="4"/>`;
+  else if(c==='chilli')body=`<path d="M100 50 q40 30 28 90 q-12 40 -40 30 q-26 -10 -14 -55 q10 -45 26 -65Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M100 50 q4 -12 16 -10" fill="none" stroke="#2C6A45" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="100" r="4" fill="#E9E1CE"/><circle cx="106" cy="104" r="4" fill="#E9E1CE"/>`;
+  else if(c==='dog')body=`<circle cx="100" cy="100" r="46" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M60 70 q-14 -28 6 -30 q14 10 12 34Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M140 70 q14 -28 -6 -30 q-14 10 -12 34Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><circle cx="86" cy="96" r="5" fill="#1B1A17"/><circle cx="114" cy="96" r="5" fill="#1B1A17"/><circle cx="100" cy="112" r="7" fill="#1B1A17"/>`;
+  else if(c==='bird')body=`<path d="M100 56 q34 8 30 50 q-4 40 -30 44 q-26 -4 -30 -44 q-4 -42 30 -50Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M100 56 q6 -18 22 -14 M100 56 q-6 -18 -22 -14" fill="none" stroke="#D43B2C" stroke-width="6" stroke-linecap="round"/><path d="M100 96 l22 8 -22 8Z" fill="#C68A1E" stroke="#1B1A17" stroke-width="3"/><circle cx="90" cy="92" r="5" fill="#1B1A17"/>`;
+  else if(c==='cat')body=`<circle cx="100" cy="102" r="46" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M70 66 l-6 -26 26 14Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M130 66 l6 -26 -26 14Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><circle cx="86" cy="98" r="5" fill="#1B1A17"/><circle cx="114" cy="98" r="5" fill="#1B1A17"/><path d="M100 110 v8 M100 118 q-10 8 -20 4 M100 118 q10 8 20 4" fill="none" stroke="#1B1A17" stroke-width="3"/>`;
+  else if(c==='ball')body=`<circle cx="100" cy="104" r="48" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M100 60 q40 30 24 88" fill="none" stroke="#1B1A17" stroke-width="4"/><circle cx="84" cy="96" r="5" fill="#E9E1CE"/><circle cx="112" cy="96" r="5" fill="#E9E1CE"/>`;
+  else if(c==='boy')body=`<circle cx="100" cy="74" r="30" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M64 158 q0 -54 36 -54 q36 0 36 54Z" fill="${col}" stroke="#1B1A17" stroke-width="5"/><path d="M70 56 q30 -22 60 0" fill="none" stroke="#1B1A17" stroke-width="6"/><circle cx="90" cy="74" r="4" fill="#1B1A17"/><circle cx="110" cy="74" r="4" fill="#1B1A17"/>`;
+  else if(c==='stick')body=`<rect x="78" y="52" width="14" height="100" fill="#2C6A45"/><rect x="93" y="52" width="14" height="100" fill="#E9E1CE" stroke="#1B1A17" stroke-width="2"/><rect x="108" y="52" width="14" height="100" fill="#D43B2C"/><circle cx="100" cy="44" r="20" fill="${col}" stroke="#1B1A17" stroke-width="4"/>`;
+  else if(c==='pair')body=`<circle cx="74" cy="100" r="34" fill="#1F5BC4" stroke="#1B1A17" stroke-width="5"/><circle cx="128" cy="100" r="34" fill="#D43B2C" stroke="#1B1A17" stroke-width="5"/><circle cx="68" cy="96" r="4" fill="#E9E1CE"/><circle cx="122" cy="96" r="4" fill="#E9E1CE"/>`;
+  else if(c==='trio')body=`<circle cx="66" cy="96" r="30" fill="#D43B2C" stroke="#1B1A17" stroke-width="5"/><circle cx="100" cy="112" r="30" fill="#2C6A45" stroke="#1B1A17" stroke-width="5"/><circle cx="134" cy="96" r="30" fill="#1F5BC4" stroke="#1B1A17" stroke-width="5"/>`;
+  else body=`<circle cx="100" cy="100" r="46" fill="${col}" stroke="#1B1A17" stroke-width="5"/>`;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${head}<g style="mix-blend-mode:multiply">${body}</g></svg>`;
+}
+function ray2(cx,cy,r){let s='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const x1=cx+Math.cos(a)*r,y1=cy+Math.sin(a)*r,x2=cx+Math.cos(a)*(r+16),y2=cy+Math.sin(a)*(r+16);s+=`<line x1="${x1.toFixed(0)}" y1="${y1.toFixed(0)}" x2="${x2.toFixed(0)}" y2="${y2.toFixed(0)}" stroke="#C68A1E" stroke-width="6"/>`;}return s;}
+
+/* ============ EMBLEM SVGs ============ */
+function ebox(inner){return `<svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="200" fill="#E9E1CE"/><g style="mix-blend-mode:multiply">${inner}</g></svg>`;}
+function e1(){return ebox(`<circle cx="120" cy="95" r="46" fill="none" stroke="#1B1A17" stroke-width="5"/>${pent(120,95,46,'#1B1A17')}<path d="M70 150 q12 -30 30 -18 M170 150 q-12 -30 -30 -18" fill="none" stroke="#2C6A45" stroke-width="6"/>`);}
+function e2(){let s='';for(let i=0;i<6;i++){const a=i*60*Math.PI/180;s+=`<path d="M120 95 L${(120+Math.cos(a)*55).toFixed(0)} ${(95+Math.sin(a)*55).toFixed(0)} A55 55 0 0 1 ${(120+Math.cos(a+1).toFixed(0)*1)} ${95}" />`;}
+  return ebox(`<g fill="${'#D43B2C'}">${spin(120,95,50)}</g><circle cx="120" cy="95" r="12" fill="#1B1A17"/>`);}
+function spin(cx,cy,r){let s='';for(let i=0;i<6;i++){const a=i*60*Math.PI/180,a2=a+0.9;s+=`<path d="M${cx} ${cy} L${(cx+Math.cos(a)*r).toFixed(0)} ${(cy+Math.sin(a)*r).toFixed(0)} Q${(cx+Math.cos(a+.5)*r*1.3).toFixed(0)} ${(cy+Math.sin(a+.5)*r*1.3).toFixed(0)} ${(cx+Math.cos(a2)*r).toFixed(0)} ${(cy+Math.sin(a2)*r).toFixed(0)} Z" fill="${i%2?'#C68A1E':'#1F5BC4'}"/>`;}return s;}
+function e3(){return ebox(`<path d="M40 130 Q120 40 200 80 Q150 70 110 110 Q160 100 200 130" fill="none" stroke="#1F5BC4" stroke-width="12" stroke-linecap="round"/><path d="M50 150 Q120 110 195 140" fill="none" stroke="#D43B2C" stroke-width="9" stroke-linecap="round"/><circle cx="200" cy="80" r="13" fill="#C68A1E" stroke="#1B1A17" stroke-width="3"/>`);}
+function e4(){return ebox(`<rect x="62" y="40" width="48" height="48" fill="#D43B2C"/><rect x="130" y="40" width="48" height="48" fill="#1F5BC4"/><rect x="62" y="108" width="48" height="48" fill="#C68A1E"/><rect x="130" y="108" width="48" height="48" fill="#2C6A45"/><rect x="96" y="74" width="48" height="48" fill="#1B1A17"/>`);}
+
+/* ============ RENDER ============ */
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild;}
+
+const grid=document.getElementById('plategrid');
+PLATES.forEach(p=>{
+  const node=el(`<article class="plate" data-dec="${p.dec}">
+    <div class="frame">
+      <div class="reg">${p.svg}</div>
+      <div class="cap">
+        <div class="yr">${p.yr}</div>
+        <div class="host"><b>${p.host}</b>Champion · ${p.win}</div>
+      </div>
+      <div class="meta">
+        <div class="style">${p.style}</div>
+        <p>${p.text}</p>
+        <div class="swatches">${p.sw.map(c=>`<span class="sw" style="background:${c}"></span>`).join('')}</div>
+      </div>
+    </div>
+  </article>`);
+  grid.appendChild(node);
+});
+
+const mg=document.getElementById('mascotgrid');
+MASCOTS.forEach(m=>{
+  mg.appendChild(el(`<div class="masc"><div>${mascotSVG(m.c,m.col)}</div><div class="mb"><div class="mn">${m.n}</div><div class="my">${m.y}</div></div></div>`));
+});
+
+const eg=document.getElementById('emblemgrid');
+EMBLEMS.forEach(e=>{
+  eg.appendChild(el(`<div class="emb">${e.svg}<div class="eb"><div class="et">${e.t}</div><div class="ed">${e.d}</div></div></div>`));
+});
+
+const tg=document.getElementById('tlgrid');
+CHRONO.forEach(c=>{
+  tg.appendChild(el(`<div class="tlx"><span class="dot" style="background:${c[3]}"></span><div class="y">${c[0]}</div><div class="h">${c[1]}</div><div class="w">${c[2]}</div></div>`));
+});
+
+/* ============ DECADE FILTER ============ */
+document.getElementById('railwrap').addEventListener('click',e=>{
+  const b=e.target.closest('.rdec');if(!b)return;
+  document.querySelectorAll('.rdec').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const d=b.dataset.dec;
+  document.querySelectorAll('.plate').forEach(pl=>{
+    const show=(d==='all'||pl.dataset.dec===d);
+    pl.style.display=show?'':'none';
+  });
+  document.getElementById('plates').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ============ SCROLL REVEAL ============ */
+const io=new IntersectionObserver((ents)=>{
+  ents.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+},{threshold:.12});
+document.querySelectorAll('.plate').forEach(p=>io.observe(p));
+</script>
+</body>
+</html>
